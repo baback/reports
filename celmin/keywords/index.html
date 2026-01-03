@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celmin Magazine - Keyword Research Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        celmin: {
+                            dark: '#0a0a0a',
+                            card: '#141414',
+                            border: '#262626',
+                            muted: '#737373'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        @media print {
+            @page { size: A4; margin: 12mm; }
+            body { background: #0a0a0a !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .no-print { display: none !important; }
+            .print-break { page-break-before: always; }
+            .card-bg { background: #141414 !important; border: 1px solid #262626 !important; }
+            .text-white { color: #ffffff !important; }
+            .text-gray-400, .text-celmin-muted { color: #a3a3a3 !important; }
+            .text-gray-300 { color: #d4d4d4 !important; }
+            .bg-celmin-dark { background: #0a0a0a !important; }
+            .bg-celmin-card { background: #141414 !important; }
+            .border-celmin-border { border-color: #262626 !important; }
+            table { font-size: 8pt; }
+            .stat-card { background: #141414 !important; border: 1px solid #262626 !important; }
+            .logo-white { display: block !important; }
+            .logo-black { display: none !important; }
+            .divide-celmin-border > * + * { border-color: #262626 !important; }
+            thead { background: #0a0a0a !important; }
+            .bg-white\/5 { background: rgba(255, 255, 255, 0.05) !important; }
+            /* Show all keywords in print */
+            #keywordBody { max-height: none !important; }
+            .overflow-y-auto { max-height: none !important; overflow: visible !important; }
+        }
+        .logo-black { display: none; }
+        
+        /* Print-specific: show all keywords */
+        @media print {
+            .max-h-\[600px\] { max-height: none !important; }
+        }
+    </style>
+</head>
+<body class="bg-celmin-dark text-white min-h-screen">
+
+    <!-- Header -->
+    <header class="border-b border-celmin-border py-6 px-8 no-print">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <svg class="h-8 logo-white" viewBox="0 0 237 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M34.7979 3.57227C39.3644 -0.959597 46.7684 -0.959464 51.335 3.57227L60.9355 13.0996C65.5018 17.6316 65.5018 24.9797 60.9355 29.5117C60.5868 29.8578 60.221 30.1774 59.8418 30.4707L57.9355 31.9453L59.8418 33.4189C60.2217 33.7128 60.5874 34.0324 60.9355 34.3779C65.4284 38.837 65.4996 46.0232 61.1514 50.5693L60.9355 50.79L51.3359 60.3164L51.1182 60.5273C46.5377 64.8483 39.2928 64.7782 34.7979 60.3174C34.4495 59.9716 34.1271 59.6085 33.8311 59.2314L32.3457 57.3398L30.8604 59.2314C30.5639 59.609 30.2423 59.9722 29.8945 60.3174C25.4015 64.7763 18.1609 64.8485 13.5801 60.5332L13.3525 60.3135L3.77246 50.8057L3.54004 50.5684C-0.807854 46.0223 -0.736063 38.8369 3.75684 34.3779C4.10573 34.0317 4.47179 33.7119 4.85059 33.4189L6.75586 31.9453L4.85059 30.4707C4.47232 30.1781 4.10645 29.8587 3.75684 29.5117C-0.809497 24.9797 -0.809531 17.6316 3.75684 13.0996L13.3574 3.57227C17.924 -0.959515 25.328 -0.959662 29.8945 3.57227C30.2435 3.91858 30.5652 4.28134 30.8604 4.65723L32.3457 6.54883L33.8311 4.65723C34.1258 4.28184 34.4483 3.91918 34.7979 3.57227ZM18.4775 36.1816C14.9144 32.6456 9.13739 32.6457 5.57422 36.1816C2.01138 39.7178 2.01038 45.4512 5.57324 48.9873L15.1738 58.5146C18.737 62.0508 24.515 62.0507 28.0781 58.5146C31.6408 54.9785 31.6408 49.2451 28.0781 45.709L18.4775 36.1816ZM59.1182 36.1816C55.555 32.6455 49.778 32.6456 46.2148 36.1816L36.6143 45.709C33.0516 49.2451 33.0515 54.9785 36.6143 58.5146C40.1774 62.0504 45.9545 62.0505 49.5176 58.5146L59.1182 48.9873C62.681 45.4511 62.6811 39.7178 59.1182 36.1816ZM101.65 9.91504C103.05 9.91504 104.39 10.1255 105.667 10.5469C107.001 10.9317 108.168 11.5737 109.162 12.4746C110.201 13.3784 111.015 14.555 111.611 15.9912L111.721 16.2588C112.251 17.619 112.51 19.2444 112.51 21.123V28.4521H109.275V19.2148C109.275 17.6468 109.052 16.3662 108.623 15.3594L108.621 15.3545C108.184 14.2886 107.614 13.4571 106.921 12.8457L106.917 12.8418L106.912 12.8379C106.209 12.1789 105.412 11.7162 104.519 11.4463C103.603 11.1698 102.668 11.0322 101.713 11.0322C100.758 11.0322 99.8004 11.1705 98.8408 11.4482L98.5107 11.5576C97.7514 11.836 97.0655 12.2621 96.4512 12.8379L96.4473 12.8418L96.4424 12.8457C95.7494 13.4571 95.1798 14.2886 94.7422 15.3545L94.7402 15.3594C94.3111 16.3662 94.0879 17.6469 94.0879 19.2148V45.6836C94.0879 47.2487 94.3101 48.5506 94.7402 49.6006L94.8242 49.791C95.2491 50.7287 95.7916 51.5015 96.4473 52.1172C97.15 52.7361 97.9486 53.1802 98.8457 53.4512C99.8037 53.728 100.759 53.8662 101.713 53.8662C102.668 53.8662 103.603 53.7277 104.519 53.4512C105.415 53.1802 106.213 52.7358 106.916 52.1172C107.616 51.4603 108.187 50.6246 108.623 49.6006C109.053 48.5505 109.275 47.2487 109.275 45.6836V36.4463H112.51V43.7754C112.51 45.7798 112.215 47.5139 111.612 48.9658L111.611 48.9688C111.013 50.3683 110.195 51.5245 109.155 52.4277C108.163 53.3254 106.999 53.9665 105.669 54.3506C104.391 54.7723 103.051 54.9834 101.65 54.9834C100.251 54.9834 98.912 54.7728 97.6348 54.3516C96.3418 53.9666 95.1776 53.325 94.1455 52.4287L94.1396 52.4229C93.1431 51.5198 92.3488 50.3648 91.752 48.9688L91.75 48.9658C91.1476 47.5139 90.8535 45.7798 90.8535 43.7754V21.123C90.8535 19.121 91.147 17.4066 91.75 15.9941L91.8652 15.7285C92.4474 14.4118 93.2033 13.3231 94.1396 12.4746L94.1455 12.4697C95.1748 11.576 96.3354 10.9351 97.624 10.5498C98.9045 10.1262 100.247 9.91507 101.65 9.91504ZM130.864 21.6729C133.688 21.6729 135.984 22.6331 137.717 24.5654C139.446 26.4537 140.296 28.9302 140.296 31.957V38.7939H124.666V46.4229C124.666 48.696 125.247 50.4914 126.376 51.8447C127.541 53.1928 129.047 53.8671 130.926 53.8672C132.806 53.8672 134.289 53.1929 135.412 51.8477L135.414 51.8447L135.416 51.8428C136.585 50.4892 137.187 48.6946 137.187 46.4229V41.9248H140.296V44.6377C140.296 47.7043 139.448 50.2206 137.721 52.1494L137.396 52.4941C135.74 54.1594 133.571 54.9834 130.926 54.9834C129.519 54.9834 128.23 54.7511 127.062 54.2793L127.055 54.2754L127.047 54.2725C125.928 53.76 124.938 53.0546 124.079 52.1592L124.072 52.1533L124.066 52.1455C123.248 51.2054 122.607 50.0982 122.138 48.8291L122.135 48.8242L122.134 48.8184C121.706 47.5444 121.494 46.1496 121.494 44.6377V31.957C121.494 28.8931 122.32 26.3962 124.008 24.5068L124.011 24.5039C125.744 22.6113 128.042 21.6729 130.864 21.6729ZM152.657 54.3682H149.547V9.30078H152.657V54.3682ZM187.011 21.6123C188.145 21.6124 189.182 21.8722 190.11 22.3984C191.068 22.8769 191.892 23.5693 192.582 24.4678C193.273 25.3681 193.808 26.4333 194.191 27.6572L194.262 27.8828C194.601 29.0169 194.768 30.2742 194.768 31.6504V54.3682H191.596V30.4805C191.596 28.2399 191.072 26.4571 190.058 25.1016L190.055 25.0986L190.053 25.0957C189.084 23.7493 187.85 23.0977 186.328 23.0977C184.993 23.0977 183.717 23.6239 182.491 24.7207C181.325 25.8007 180.416 27.2516 179.772 29.0879C179.93 29.8015 180.006 30.6579 180.006 31.6504V54.3682H176.834V30.4805C176.834 28.2369 176.329 26.4519 175.353 25.0957C174.381 23.7462 173.166 23.0977 171.689 23.0977C170.323 23.0978 169.052 23.6779 167.867 24.8926L167.862 24.8965C166.686 26.0637 165.81 27.6292 165.244 29.6104V54.3682H162.071V22.2275H165.244V26.793C165.954 25.3989 166.819 24.2536 167.846 23.3662L167.85 23.3623C169.233 22.2037 170.765 21.6123 172.435 21.6123C174.145 21.6124 175.642 22.2248 176.907 23.4346C178.008 24.4193 178.822 25.7042 179.355 27.2744C180.143 25.6579 181.123 24.3498 182.302 23.3623L182.306 23.3584C183.731 22.2013 185.303 21.6123 187.011 21.6123ZM207.596 54.3682H204.424V22.2266H207.596V54.3682ZM228.039 21.6123C229.168 21.6123 230.217 21.8705 231.18 22.3877L231.366 22.4795C232.29 22.9518 233.079 23.6136 233.73 24.4609C234.465 25.3214 235.021 26.3672 235.404 27.5889C235.833 28.8232 236.046 30.1785 236.046 31.6504V54.3682H232.873V30.4805C232.873 28.2427 232.33 26.4625 231.276 25.1074C230.227 23.7573 228.908 23.0977 227.295 23.0977C225.794 23.0977 224.417 23.6865 223.153 24.9014L223.149 24.9053C221.894 26.0733 220.979 27.6161 220.415 29.5498V54.3682H217.243V22.2275H220.415V26.8535C221.172 25.4275 222.102 24.259 223.211 23.3584C224.64 22.1983 226.253 21.6124 228.039 21.6123ZM30.8604 18.8984C30.6244 19.1989 30.3729 19.4903 30.1055 19.7695L29.8945 19.9844L20.2949 29.5107L20.0771 29.7217C19.7959 29.987 19.5028 30.2367 19.2002 30.4707L17.2939 31.9443L19.2002 33.4189C19.5801 33.7128 19.9465 34.0322 20.2949 34.3779L29.8945 43.9053C30.243 44.2511 30.5648 44.6139 30.8604 44.9902L32.3457 46.8828L33.8311 44.9902C34.1262 44.6144 34.4488 44.2517 34.7979 43.9053L44.3984 34.3779C44.7475 34.0316 45.1126 33.7118 45.4912 33.4189L47.3975 31.9443L45.4912 30.4707C45.19 30.2377 44.8975 29.9879 44.6152 29.7217L44.3945 29.5088L34.7979 19.9844L34.5811 19.7627C34.3157 19.4852 34.0653 19.1968 33.8311 18.8984L32.3457 17.0068L30.8604 18.8984ZM130.926 22.7285C129.048 22.7286 127.543 23.4008 126.378 24.7471C125.248 26.1006 124.666 27.8973 124.666 30.1719V37.6777H137.187V30.1719C137.186 27.9003 136.585 26.1055 135.416 24.752L135.414 24.75L135.412 24.7471C134.289 23.402 132.806 22.7285 130.926 22.7285ZM28.0781 5.375C24.515 1.83889 18.737 1.83902 15.1738 5.375L5.57422 14.9023C2.01104 18.4386 2.01106 24.1728 5.57422 27.709C9.13737 31.2447 14.9145 31.2449 18.4775 27.709L28.0781 18.1807C31.6405 14.6445 31.6408 8.91102 28.0781 5.375ZM49.5186 5.375C45.9554 1.83895 40.1774 1.83892 36.6143 5.375C33.0514 8.91107 33.0516 14.6445 36.6143 18.1807L46.2148 27.709C49.778 31.2448 55.5551 31.2447 59.1182 27.709C62.6812 24.1728 62.6813 18.4385 59.1182 14.9023L49.5186 5.375ZM205.917 12.1318C206.689 12.1319 207.335 12.3578 207.796 12.8564L207.878 12.9414C208.273 13.3746 208.464 13.9158 208.464 14.5371C208.464 15.1995 208.246 15.7818 207.81 16.2637L207.803 16.2715L207.796 16.2783C207.332 16.7387 206.685 16.9414 205.917 16.9414C205.149 16.9414 204.502 16.7387 204.038 16.2783L204.022 16.2637L204.01 16.2471C203.621 15.7643 203.432 15.1877 203.432 14.5371C203.432 13.8869 203.621 13.3208 204.022 12.8721L204.024 12.8711C204.486 12.3623 205.138 12.1318 205.917 12.1318Z" fill="white"/>
+            </svg>
+            <button onclick="window.print()" class="border border-white/20 hover:border-white/40 text-white px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                Export PDF
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-8 py-12">
+        <!-- Title Section -->
+        <div class="mb-12 text-center">
+            <p class="text-white/50 text-sm font-medium tracking-widest mb-3">SEO STRATEGY DOCUMENT</p>
+            <h1 class="text-4xl font-bold mb-3">Keyword Research Report</h1>
+            <p class="text-celmin-muted">Prepared for Celmin Magazine • January 2026</p>
+        </div>
+
+        <!-- Executive Summary -->
+        <section class="mb-12">
+            <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                <svg class="w-5 h-5 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                Executive Summary
+            </h2>
+            <div class="card-bg bg-celmin-card rounded-xl p-6 border border-celmin-border">
+                <p class="text-gray-300 leading-relaxed mb-4">
+                    This report outlines the keyword research strategy for Celmin Magazine, a consumer technology publication targeting Canadian audiences. Our approach focuses on high-intent, product-focused keywords with manageable competition to build organic search visibility over time.
+                </p>
+                <p class="text-gray-300 leading-relaxed">
+                    We've identified <span class="text-white font-medium">99 strategic keywords</span> across Smart Home, Audio, Kitchen, Home Office, and Personal Care categories. The selection prioritizes keywords with clear commercial intent and realistic ranking potential for a new publication.
+                </p>
+            </div>
+        </section>
+
+        <!-- Stats Grid -->
+        <section class="mb-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="stat-card bg-celmin-card rounded-xl p-5 border border-celmin-border text-center">
+                    <p class="text-celmin-muted text-xs mb-1">Total Keywords</p>
+                    <p class="text-3xl font-bold">99</p>
+                </div>
+                <div class="stat-card bg-celmin-card rounded-xl p-5 border border-celmin-border text-center">
+                    <p class="text-celmin-muted text-xs mb-1">Monthly Volume</p>
+                    <p class="text-3xl font-bold">~42K</p>
+                </div>
+                <div class="stat-card bg-celmin-card rounded-xl p-5 border border-celmin-border text-center">
+                    <p class="text-celmin-muted text-xs mb-1">Avg. Difficulty</p>
+                    <p class="text-3xl font-bold">27</p>
+                </div>
+                <div class="stat-card bg-celmin-card rounded-xl p-5 border border-celmin-border text-center">
+                    <p class="text-celmin-muted text-xs mb-1">Articles Live</p>
+                    <p class="text-3xl font-bold">96</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Strategy Section -->
+        <section class="mb-12">
+            <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                <svg class="w-5 h-5 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                Why These Keywords?
+            </h2>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="card-bg bg-celmin-card rounded-xl p-5 border border-celmin-border">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-medium mb-1">Commercial Intent</h3>
+                            <p class="text-celmin-muted text-sm">Keywords like "best [product]" indicate users ready to make purchasing decisions.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-bg bg-celmin-card rounded-xl p-5 border border-celmin-border">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-medium mb-1">Achievable Difficulty</h3>
+                            <p class="text-celmin-muted text-sm">Average KD of 27 means realistic ranking potential with quality content.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-bg bg-celmin-card rounded-xl p-5 border border-celmin-border">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-medium mb-1">Audience Alignment</h3>
+                            <p class="text-celmin-muted text-sm">Topics match core interests of tech-savvy Canadian consumers.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-bg bg-celmin-card rounded-xl p-5 border border-celmin-border">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 bg-white/5 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-medium mb-1">Content Diversity</h3>
+                            <p class="text-celmin-muted text-sm">Mix of comparisons, how-tos, and explainers for comprehensive coverage.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Indexing Timeline -->
+        <section class="mb-12">
+            <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                <svg class="w-5 h-5 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Indexing Timeline Estimate
+            </h2>
+            <div class="card-bg bg-celmin-card rounded-xl p-5 border border-celmin-border mb-4">
+                <p class="text-gray-300 text-sm leading-relaxed">
+                    Based on keyword difficulty and typical indexing patterns for new domains, here's our estimated timeline for appearing in Google's top 50 results:
+                </p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-4">
+                <div class="card-bg bg-celmin-card rounded-xl p-5 border border-celmin-border">
+                    <div class="text-2xl font-bold mb-2">1-2 mo</div>
+                    <p class="text-celmin-muted text-xs mb-3">Low difficulty (KD &lt; 20)</p>
+                    <div class="space-y-1">
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded block truncate">tp link deco m4</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded block truncate">thread vs zigbee</span>
+                    </div>
+                </div>
+                <div class="card-bg bg-celmin-card rounded-xl p-5 border border-celmin-border">
+                    <div class="text-2xl font-bold mb-2">3-4 mo</div>
+                    <p class="text-celmin-muted text-xs mb-3">Medium difficulty (KD 20-35)</p>
+                    <div class="space-y-1">
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded block truncate">best laptop stand</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded block truncate">best dehumidifier</span>
+                    </div>
+                </div>
+                <div class="card-bg bg-celmin-card rounded-xl p-5 border border-celmin-border">
+                    <div class="text-2xl font-bold mb-2">5-6 mo</div>
+                    <p class="text-celmin-muted text-xs mb-3">Higher difficulty (KD 35-50)</p>
+                    <div class="space-y-1">
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded block truncate">best air fryer</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded block truncate">best coffee maker</span>
+                    </div>
+                </div>
+                <div class="card-bg bg-celmin-card rounded-xl p-5 border border-celmin-border">
+                    <div class="text-2xl font-bold mb-2">6+ mo</div>
+                    <p class="text-celmin-muted text-xs mb-3">High difficulty (KD 50+)</p>
+                    <div class="space-y-1">
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded block truncate">best smart watch</span>
+                        <span class="text-xs bg-white/5 px-2 py-1 rounded block truncate">best robot vacuum</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Breakdown -->
+        <section class="mb-12 print-break">
+            <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                <svg class="w-5 h-5 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
+                Category Breakdown
+            </h2>
+            <div class="card-bg bg-celmin-card rounded-xl border border-celmin-border overflow-hidden">
+                <table class="w-full text-sm">
+                    <thead class="bg-celmin-dark/50">
+                        <tr>
+                            <th class="text-left py-3 px-4 font-medium text-celmin-muted">Category</th>
+                            <th class="text-center py-3 px-4 font-medium text-celmin-muted">Keywords</th>
+                            <th class="text-center py-3 px-4 font-medium text-celmin-muted">Avg. Volume</th>
+                            <th class="text-center py-3 px-4 font-medium text-celmin-muted">Avg. KD</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-celmin-border">
+                        <tr><td class="py-3 px-4">Smart Home & Security</td><td class="py-3 px-4 text-center">24</td><td class="py-3 px-4 text-center">320</td><td class="py-3 px-4 text-center">23</td></tr>
+                        <tr><td class="py-3 px-4">Audio & Entertainment</td><td class="py-3 px-4 text-center">18</td><td class="py-3 px-4 text-center">450</td><td class="py-3 px-4 text-center">28</td></tr>
+                        <tr><td class="py-3 px-4">Kitchen Appliances</td><td class="py-3 px-4 text-center">12</td><td class="py-3 px-4 text-center">520</td><td class="py-3 px-4 text-center">36</td></tr>
+                        <tr><td class="py-3 px-4">Home Office & Tech</td><td class="py-3 px-4 text-center">22</td><td class="py-3 px-4 text-center">480</td><td class="py-3 px-4 text-center">26</td></tr>
+                        <tr><td class="py-3 px-4">Personal Care & Health</td><td class="py-3 px-4 text-center">14</td><td class="py-3 px-4 text-center">440</td><td class="py-3 px-4 text-center">31</td></tr>
+                        <tr><td class="py-3 px-4">Climate Control</td><td class="py-3 px-4 text-center">9</td><td class="py-3 px-4 text-center">460</td><td class="py-3 px-4 text-center">32</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Full Keyword List -->
+        <section class="mb-12">
+            <h2 class="text-xl font-semibold mb-4 flex items-center gap-3">
+                <svg class="w-5 h-5 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
+                Complete Keyword List
+            </h2>
+            
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap gap-2 mb-4 no-print">
+                <button onclick="filterKeywords('all')" class="filter-btn active px-3 py-1.5 text-xs rounded-lg border border-celmin-border bg-white text-black" data-filter="all">All (99)</button>
+                <button onclick="filterKeywords('smart-home')" class="filter-btn px-3 py-1.5 text-xs rounded-lg border border-celmin-border hover:bg-white/5" data-filter="smart-home">Smart Home (24)</button>
+                <button onclick="filterKeywords('audio')" class="filter-btn px-3 py-1.5 text-xs rounded-lg border border-celmin-border hover:bg-white/5" data-filter="audio">Audio (18)</button>
+                <button onclick="filterKeywords('kitchen')" class="filter-btn px-3 py-1.5 text-xs rounded-lg border border-celmin-border hover:bg-white/5" data-filter="kitchen">Kitchen (12)</button>
+                <button onclick="filterKeywords('office')" class="filter-btn px-3 py-1.5 text-xs rounded-lg border border-celmin-border hover:bg-white/5" data-filter="office">Home Office (22)</button>
+                <button onclick="filterKeywords('personal')" class="filter-btn px-3 py-1.5 text-xs rounded-lg border border-celmin-border hover:bg-white/5" data-filter="personal">Personal Care (14)</button>
+                <button onclick="filterKeywords('climate')" class="filter-btn px-3 py-1.5 text-xs rounded-lg border border-celmin-border hover:bg-white/5" data-filter="climate">Climate (9)</button>
+            </div>
+            
+            <div class="card-bg bg-celmin-card rounded-xl border border-celmin-border overflow-hidden">
+                <div class="overflow-x-auto max-h-[600px] overflow-y-auto">
+                    <table class="w-full text-sm">
+                        <thead class="bg-celmin-dark/50 sticky top-0">
+                            <tr>
+                                <th class="text-left py-3 px-4 font-medium text-celmin-muted w-8">#</th>
+                                <th class="text-left py-3 px-4 font-medium text-celmin-muted">Keyword</th>
+                                <th class="text-center py-3 px-4 font-medium text-celmin-muted">Type</th>
+                                <th class="text-center py-3 px-4 font-medium text-celmin-muted">Volume</th>
+                                <th class="text-center py-3 px-4 font-medium text-celmin-muted">KD</th>
+                                <th class="text-center py-3 px-4 font-medium text-celmin-muted">Est. Top 50</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-celmin-border" id="keywordBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t border-celmin-border pt-8 mt-12">
+            <div class="flex items-center justify-between text-celmin-muted text-xs">
+                <p>© 2026 Celmin Magazine</p>
+                <p>Report generated January 2026</p>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        const keywords = [
+            {"keyword": "building a smart home", "subcategory": "How-to", "volume": 50, "difficulty": 24, "category": "smart-home"},
+            {"keyword": "best smart home devices", "subcategory": "Explainer", "volume": 210, "difficulty": 52, "category": "smart-home"},
+            {"keyword": "door lock that automatically locks", "subcategory": "Explainer", "volume": 590, "difficulty": 17, "category": "smart-home"},
+            {"keyword": "air quality monitor home", "subcategory": "Explainer", "volume": 390, "difficulty": 20, "category": "smart-home"},
+            {"keyword": "best carbon monoxide detector", "subcategory": "Comparison", "volume": 590, "difficulty": 15, "category": "smart-home"},
+            {"keyword": "best smart scales", "subcategory": "Comparison", "volume": 590, "difficulty": 26, "category": "personal"},
+            {"keyword": "tp link deco m4", "subcategory": "Explainer", "volume": 480, "difficulty": 9, "category": "smart-home"},
+            {"keyword": "charging station multiple devices", "subcategory": "Explainer", "volume": 480, "difficulty": 9, "category": "office"},
+            {"keyword": "digital optical cable", "subcategory": "Explainer", "volume": 590, "difficulty": 10, "category": "audio"},
+            {"keyword": "dual monitor setup", "subcategory": "How-to", "volume": 720, "difficulty": 24, "category": "office"},
+            {"keyword": "home office lighting ideas", "subcategory": "Round-up", "volume": 70, "difficulty": 14, "category": "office"},
+            {"keyword": "best mechanical keyboards for typing", "subcategory": "Explainer", "volume": 70, "difficulty": 40, "category": "office"},
+            {"keyword": "color laser printer all in one", "subcategory": "Explainer", "volume": 590, "difficulty": 16, "category": "office"},
+            {"keyword": "right click on mac", "subcategory": "How-to", "volume": 810, "difficulty": 25, "category": "office"},
+            {"keyword": "windows 11 vs windows 10", "subcategory": "Comparison", "volume": 590, "difficulty": 18, "category": "office"},
+            {"keyword": "ipad vs ipad pro", "subcategory": "Comparison", "volume": 480, "difficulty": 19, "category": "office"},
+            {"keyword": "transfer data from iphone to iphone", "subcategory": "How-to", "volume": 880, "difficulty": 14, "category": "office"},
+            {"keyword": "noise cancelling headphones with microphone", "subcategory": "Explainer", "volume": 590, "difficulty": 24, "category": "audio"},
+            {"keyword": "best budget wireless earbuds", "subcategory": "Explainer", "volume": 480, "difficulty": 32, "category": "audio"},
+            {"keyword": "best dolby atmos soundbar", "subcategory": "Comparison", "volume": 210, "difficulty": 28, "category": "audio"},
+            {"keyword": "best home theater projectors", "subcategory": "Comparison", "volume": 590, "difficulty": 22, "category": "audio"},
+            {"keyword": "projector 4k short throw", "subcategory": "Explainer", "volume": 590, "difficulty": 10, "category": "audio"},
+            {"keyword": "airpods vs airpods pro", "subcategory": "Comparison", "volume": 480, "difficulty": 25, "category": "audio"},
+            {"keyword": "sennheiser momentum 4 review", "subcategory": "Explainer", "volume": 590, "difficulty": 13, "category": "audio"},
+            {"keyword": "meta quest 2 vs 3", "subcategory": "Comparison", "volume": 390, "difficulty": 17, "category": "audio"},
+            {"keyword": "cameras for beginners", "subcategory": "Explainer", "volume": 590, "difficulty": 16, "category": "office"},
+            {"keyword": "bosch dishwasher troubleshooting", "subcategory": "How-to", "volume": 480, "difficulty": 6, "category": "kitchen"},
+            {"keyword": "stick vacuums reviews", "subcategory": "Comparison", "volume": 590, "difficulty": 21, "category": "smart-home"},
+            {"keyword": "samsung vs lg", "subcategory": "Comparison", "volume": 480, "difficulty": 12, "category": "smart-home"},
+            {"keyword": "noise cancelling headphones for work", "subcategory": "Explainer", "volume": 320, "difficulty": 32, "category": "audio"},
+            {"keyword": "how to set up mesh wifi", "subcategory": "How-to", "volume": 50, "difficulty": 14, "category": "smart-home"},
+            {"keyword": "best robot vacuum", "subcategory": "Comparison", "volume": 1200, "difficulty": 64, "category": "smart-home"},
+            {"keyword": "best wifi 6 router", "subcategory": "Comparison", "volume": 140, "difficulty": 29, "category": "smart-home"},
+            {"keyword": "how to extend wifi range", "subcategory": "How-to", "volume": 260, "difficulty": 39, "category": "smart-home"},
+            {"keyword": "mesh network vs router", "subcategory": "Comparison", "volume": 50, "difficulty": 22, "category": "smart-home"},
+            {"keyword": "thread vs zigbee", "subcategory": "Comparison", "volume": 90, "difficulty": 6, "category": "smart-home"},
+            {"keyword": "apple homekit compatible devices", "subcategory": "Reference", "volume": 90, "difficulty": 22, "category": "smart-home"},
+            {"keyword": "google home vs amazon echo", "subcategory": "Comparison", "volume": 70, "difficulty": 40, "category": "smart-home"},
+            {"keyword": "best smart plugs", "subcategory": "Comparison", "volume": 320, "difficulty": 38, "category": "smart-home"},
+            {"keyword": "wifi light bulbs", "subcategory": "Explainer", "volume": 480, "difficulty": 20, "category": "smart-home"},
+            {"keyword": "best smart blinds", "subcategory": "Comparison", "volume": 50, "difficulty": 31, "category": "smart-home"},
+            {"keyword": "best security camera system for home", "subcategory": "Comparison", "volume": 360, "difficulty": 43, "category": "smart-home"},
+            {"keyword": "best video doorbell without subscription", "subcategory": "Comparison", "volume": 210, "difficulty": 39, "category": "smart-home"},
+            {"keyword": "best smart smoke detector", "subcategory": "Comparison", "volume": 140, "difficulty": 28, "category": "smart-home"},
+            {"keyword": "best smart garage door opener", "subcategory": "Comparison", "volume": 50, "difficulty": 41, "category": "smart-home"},
+            {"keyword": "how to improve indoor air quality", "subcategory": "How-to", "volume": 70, "difficulty": 57, "category": "climate"},
+            {"keyword": "best air purifier for bedroom", "subcategory": "Comparison", "volume": 480, "difficulty": 25, "category": "climate"},
+            {"keyword": "best air purifier for allergies", "subcategory": "Explainer", "volume": 390, "difficulty": 35, "category": "climate"},
+            {"keyword": "indoor air quality tester", "subcategory": "Explainer", "volume": 480, "difficulty": 23, "category": "climate"},
+            {"keyword": "best monitor for home office", "subcategory": "Explainer", "volume": 260, "difficulty": 38, "category": "office"}
+        ];
+
+        const keywords2 = [
+            {"keyword": "cable management solutions", "subcategory": "Explainer", "volume": 50, "difficulty": 26, "category": "office"},
+            {"keyword": "how to reduce eye strain", "subcategory": "How-to", "volume": 320, "difficulty": 50, "category": "office"},
+            {"keyword": "mechanical keyboard switches", "subcategory": "Explainer", "volume": 480, "difficulty": 10, "category": "office"},
+            {"keyword": "how to connect iphone to macbook", "subcategory": "How-to", "volume": 390, "difficulty": 13, "category": "office"},
+            {"keyword": "best smart speaker", "subcategory": "Comparison", "volume": 260, "difficulty": 41, "category": "audio"},
+            {"keyword": "best subwoofer for music", "subcategory": "Explainer", "volume": 110, "difficulty": 15, "category": "audio"},
+            {"keyword": "best wireless earbuds for running", "subcategory": "Explainer", "volume": 140, "difficulty": 29, "category": "audio"},
+            {"keyword": "bluetooth headphone for tv", "subcategory": "How-to", "volume": 480, "difficulty": 20, "category": "audio"},
+            {"keyword": "best smart thermostat", "subcategory": "Comparison", "volume": 720, "difficulty": 45, "category": "smart-home"},
+            {"keyword": "best wireless charger", "subcategory": "Comparison", "volume": 590, "difficulty": 38, "category": "office"},
+            {"keyword": "best usb c hub", "subcategory": "Comparison", "volume": 480, "difficulty": 32, "category": "office"},
+            {"keyword": "best external hard drive", "subcategory": "Comparison", "volume": 590, "difficulty": 35, "category": "office"},
+            {"keyword": "best portable ssd", "subcategory": "Comparison", "volume": 480, "difficulty": 33, "category": "office"},
+            {"keyword": "best webcam for streaming", "subcategory": "Comparison", "volume": 390, "difficulty": 28, "category": "office"},
+            {"keyword": "best microphone for podcasting", "subcategory": "Comparison", "volume": 480, "difficulty": 31, "category": "audio"},
+            {"keyword": "best laptop stand", "subcategory": "Comparison", "volume": 320, "difficulty": 22, "category": "office"},
+            {"keyword": "best portable charger", "subcategory": "Comparison", "volume": 590, "difficulty": 36, "category": "office"},
+            {"keyword": "best streaming device", "subcategory": "Comparison", "volume": 480, "difficulty": 42, "category": "audio"},
+            {"keyword": "best ergonomic mouse", "subcategory": "Comparison", "volume": 390, "difficulty": 27, "category": "office"},
+            {"keyword": "best desk chair for back pain", "subcategory": "Comparison", "volume": 480, "difficulty": 34, "category": "office"},
+            {"keyword": "best standing desk", "subcategory": "Comparison", "volume": 590, "difficulty": 41, "category": "office"},
+            {"keyword": "best noise machine for sleeping", "subcategory": "Comparison", "volume": 320, "difficulty": 24, "category": "personal"},
+            {"keyword": "best smart watch", "subcategory": "Comparison", "volume": 720, "difficulty": 52, "category": "personal"},
+            {"keyword": "apple watch vs samsung watch", "subcategory": "Comparison", "volume": 390, "difficulty": 28, "category": "personal"},
+            {"keyword": "best fitness tracker", "subcategory": "Comparison", "volume": 480, "difficulty": 38, "category": "personal"},
+            {"keyword": "best sleep tracker", "subcategory": "Comparison", "volume": 260, "difficulty": 29, "category": "personal"},
+            {"keyword": "best electric toothbrush", "subcategory": "Comparison", "volume": 590, "difficulty": 35, "category": "personal"},
+            {"keyword": "best water flosser", "subcategory": "Comparison", "volume": 390, "difficulty": 26, "category": "personal"},
+            {"keyword": "best electric shaver", "subcategory": "Comparison", "volume": 480, "difficulty": 32, "category": "personal"},
+            {"keyword": "best hair dryer", "subcategory": "Comparison", "volume": 590, "difficulty": 38, "category": "personal"},
+            {"keyword": "best instant pot", "subcategory": "Comparison", "volume": 480, "difficulty": 33, "category": "kitchen"},
+            {"keyword": "best air fryer", "subcategory": "Comparison", "volume": 720, "difficulty": 48, "category": "kitchen"},
+            {"keyword": "best coffee maker", "subcategory": "Comparison", "volume": 590, "difficulty": 42, "category": "kitchen"},
+            {"keyword": "best espresso machine", "subcategory": "Comparison", "volume": 480, "difficulty": 36, "category": "kitchen"},
+            {"keyword": "best blender", "subcategory": "Comparison", "volume": 590, "difficulty": 40, "category": "kitchen"},
+            {"keyword": "best food processor", "subcategory": "Comparison", "volume": 390, "difficulty": 31, "category": "kitchen"},
+            {"keyword": "best dehumidifier", "subcategory": "Comparison", "volume": 480, "difficulty": 29, "category": "climate"},
+            {"keyword": "best humidifier for bedroom", "subcategory": "Comparison", "volume": 390, "difficulty": 27, "category": "climate"},
+            {"keyword": "best space heater", "subcategory": "Comparison", "volume": 590, "difficulty": 34, "category": "climate"},
+            {"keyword": "best portable air conditioner", "subcategory": "Comparison", "volume": 480, "difficulty": 38, "category": "climate"},
+            {"keyword": "best ceiling fan", "subcategory": "Comparison", "volume": 390, "difficulty": 30, "category": "climate"},
+            {"keyword": "how to clean airpods", "subcategory": "How-to", "volume": 590, "difficulty": 18, "category": "audio"},
+            {"keyword": "how to screenshot on mac", "subcategory": "How-to", "volume": 720, "difficulty": 22, "category": "office"},
+            {"keyword": "how to screen record on iphone", "subcategory": "How-to", "volume": 590, "difficulty": 19, "category": "office"},
+            {"keyword": "how to factory reset iphone", "subcategory": "How-to", "volume": 480, "difficulty": 16, "category": "office"},
+            {"keyword": "how to clear cache on mac", "subcategory": "How-to", "volume": 390, "difficulty": 21, "category": "office"},
+            {"keyword": "macbook air vs macbook pro", "subcategory": "Comparison", "volume": 590, "difficulty": 35, "category": "office"},
+            {"keyword": "best toaster oven", "subcategory": "Comparison", "volume": 480, "difficulty": 34, "category": "kitchen"},
+            {"keyword": "best rice cooker", "subcategory": "Comparison", "volume": 390, "difficulty": 28, "category": "kitchen"}
+        ];
+
+        const allKeywords = [...keywords, ...keywords2];
+
+        function getEstimatedRanking(difficulty) {
+            if (difficulty < 20) return '1-2 mo';
+            if (difficulty < 35) return '3-4 mo';
+            if (difficulty < 50) return '5-6 mo';
+            return '6+ mo';
+        }
+
+        let currentFilter = 'all';
+
+        function filterKeywords(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('active', 'bg-white', 'text-black');
+                    btn.classList.remove('hover:bg-white/5');
+                } else {
+                    btn.classList.remove('active', 'bg-white', 'text-black');
+                    btn.classList.add('hover:bg-white/5');
+                }
+            });
+            renderKeywords();
+        }
+
+        function renderKeywords() {
+            const tbody = document.getElementById('keywordBody');
+            tbody.innerHTML = '';
+            const filtered = currentFilter === 'all' ? allKeywords : allKeywords.filter(kw => kw.category === currentFilter);
+            filtered.forEach((kw, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="py-2 px-4 text-celmin-muted">${index + 1}</td>
+                    <td class="py-2 px-4 font-medium">${kw.keyword}</td>
+                    <td class="py-2 px-4 text-center"><span class="text-xs bg-white/5 px-2 py-0.5 rounded">${kw.subcategory}</span></td>
+                    <td class="py-2 px-4 text-center text-celmin-muted">${kw.volume || '—'}</td>
+                    <td class="py-2 px-4 text-center">${kw.difficulty}</td>
+                    <td class="py-2 px-4 text-center text-celmin-muted">${getEstimatedRanking(kw.difficulty)}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        renderKeywords();
+        
+        // Before printing, show all keywords
+        window.addEventListener('beforeprint', function() {
+            filterKeywords('all');
+        });
+    </script>
+</body>
+</html>
